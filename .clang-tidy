@@ -1,0 +1,11 @@
+---
+Checks: >-
+  clang-analyzer-*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters
+
+WarningsAsErrors: ''
+
+HeaderFilterRegex: '^(src|include)/'
+
+FormatStyle: none
