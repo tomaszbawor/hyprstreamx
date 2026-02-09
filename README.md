@@ -1,6 +1,6 @@
-# CMake C Project
+# Hyprstreamx
 
-Small C example with a library and executable.
+Tool for sharing only one workspace on hyprland as virtual montor for OBS.
 
 ## Dev environment (Nix + direnv)
 
