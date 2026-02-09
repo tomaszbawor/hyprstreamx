@@ -1,5 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
+
+#include "sock_read.c"
 
 int main(void) {
 
@@ -15,12 +18,16 @@ int main(void) {
     return -1;
   }
 
-  printf("Zmienna: %s\n", xdg_runtime_dir);
-
   char socket_path[200];
   snprintf(socket_path, 200, "%s/hypr/%s/.socket.sock", xdg_runtime_dir, hyperland_instance_sig);
+  printf("Path to socket: %s\n", socket_path);
 
-  printf("Path: %s\n", socket_path);
+  int socket_fd = open_socket(socket_path);
+
+  if (socket_fd > 0) {
+    printf("I can read from socket with fd: %d\n", socket_fd);
+    close(socket_fd);
+  }
 
   return 0;
 }
