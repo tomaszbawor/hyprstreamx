@@ -4,7 +4,7 @@
 #include <sys/poll.h>
 #include <unistd.h>
 
-#include "sock_read.c"
+#include "sock_read.h"
 
 int main(void) {
 
@@ -58,12 +58,10 @@ int main(void) {
       }
 
       buff[n] = '\0'; // read stuff is non null terminated
-
       printf("Event: %s", buff);
     }
   }
 
   close(socket_fd);
-
   return 0;
 }

@@ -30,22 +30,17 @@ if(ENABLE_CLANG_TIDY)
   endif()
 endif()
 
-add_library(mylib src/mylib.c)
-target_include_directories(mylib PUBLIC include)
+add_library(sock_read src/sock_read.c)
+target_include_directories(sock_read PUBLIC ${CMAKE_SOURCE_DIR}/include)
 
-foreach(tgt IN ITEMS mylib)
-  target_compile_options(${tgt} PRIVATE
-    $<$<C_COMPILER_ID:Clang,AppleClang,GNU>:-Wall -Wextra -Wpedantic>
-  )
-endforeach()
 
 add_executable(app src/main.c)
-target_link_libraries(app PRIVATE mylib)
+target_link_libraries(app PRIVATE sock_read)
 
 if(CLANG_TIDY_EXE)
   add_custom_target(tidy
     COMMAND "${CLANG_TIDY_EXE}" -p "${CMAKE_BINARY_DIR}" --config-file=${CMAKE_SOURCE_DIR}/.clang-tidy ${CLANG_TIDY_EXTRA_ARGS}
-      "${CMAKE_SOURCE_DIR}/src/main.c" "${CMAKE_SOURCE_DIR}/src/mylib.c"
+      "${CMAKE_SOURCE_DIR}/src/main.c"
     WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
     COMMENT "Running clang-tidy"
     VERBATIM
